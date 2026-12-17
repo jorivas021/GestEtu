@@ -1,0 +1,466 @@
+/* GestÉtu — Styles mobile-first */
+:root {
+  --primaire: #283593;
+  --accent: #00897b;
+  --danger: #c62828;
+  --fond: #f5f6fa;
+  --carte: #ffffff;
+  --texte: #1b1f3b;
+  --texte-secondaire: #4f5675;
+  --bordure: #d8dce8;
+  --rayon: 12px;
+  --ombre: 0 2px 8px rgba(27, 31, 59, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #111424;
+    --carte: #1b2038;
+    --texte: #eef0f7;
+    --texte-secondaire: #b2b8d1;
+    --bordure: #2d3559;
+    --ombre: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 64px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+.masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Barre supérieure */
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--primaire);
+  color: #ffffff;
+  box-shadow: var(--ombre);
+}
+
+body.installee .barre {
+  padding-top: calc(0.75rem + env(safe-area-inset-top));
+}
+
+.barre h1 {
+  margin: 0 auto 0 0;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+}
+
+#compteur {
+  font-size: 0.9rem;
+  opacity: 0.92;
+}
+
+/* Pastille réseau */
+.pastille {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.pastille.ko {
+  background: var(--danger);
+}
+
+/* Bandeau de mise à jour */
+.bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.bandeau button {
+  background: #ffffff;
+  color: #004d40;
+  border: none;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#message {
+  margin: 0.5rem 1rem 0;
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Contenu principal */
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+@media (min-width: 600px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+h2:focus {
+  outline: none;
+}
+
+/* Filtres */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filtres input[type="search"] {
+  flex: 1 1 200px;
+}
+
+.filtres select {
+  flex: 0 1 220px;
+}
+
+/* Champs et boutons */
+input,
+select,
+button,
+.bouton,
+.secondaire {
+  font: inherit;
+  border-radius: 8px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--bordure);
+  background: var(--carte);
+  color: var(--texte);
+}
+
+button,
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border: none;
+  background: var(--primaire);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.bouton:hover {
+  filter: brightness(1.08);
+}
+
+.secondaire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+dialog .secondaire {
+  color: var(--primaire);
+  border-color: var(--bordure);
+}
+
+@media (prefers-color-scheme: dark) {
+  dialog .secondaire {
+    color: var(--texte);
+  }
+}
+
+button.danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+/* Cartes */
+.cartes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 600px) {
+  .cartes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cartes li {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1rem;
+  box-shadow: var(--ombre);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.carte-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.matricule {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--texte-secondaire);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(40, 53, 147, 0.12);
+  color: var(--primaire);
+}
+
+@media (prefers-color-scheme: dark) {
+  .badge {
+    background: rgba(140, 158, 255, 0.18);
+    color: #c5cae9;
+  }
+}
+
+.nom-etudiant {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.telephone {
+  font-size: 0.9rem;
+  color: var(--texte-secondaire);
+}
+
+.carte-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Formulaire */
+form {
+  display: grid;
+  gap: 0.65rem;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1rem;
+  box-shadow: var(--ombre);
+}
+
+form label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.erreur {
+  margin: 0;
+  min-height: 1.2rem;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Fiche étudiant (dialogue) */
+dialog {
+  width: min(92vw, 480px);
+  border: none;
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+  background: var(--carte);
+  color: var(--texte);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+
+dialog::backdrop {
+  background: rgba(17, 20, 36, 0.55);
+}
+
+#fiche-photo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin-bottom: 0.75rem;
+  border: 2px solid var(--bordure);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 0.75rem;
+}
+
+th,
+td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+}
+
+th {
+  font-size: 0.85rem;
+  color: var(--texte-secondaire);
+}
+
+td:nth-child(2),
+td:nth-child(3),
+th:nth-child(2),
+th:nth-child(3) {
+  text-align: right;
+}
+
+.moyenne {
+  font-weight: 700;
+  margin: 0.25rem 0 0.75rem;
+}
+
+#form-note {
+  grid-template-columns: 1fr 90px auto;
+  align-items: center;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.bouton-label {
+  padding: 0.55rem 0.9rem;
+}
+
+/* Page hors ligne */
+.hors-ligne {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--ombre);
+}
+
+/* Barre d'onglets fixe en bas */
+.onglets {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--carte);
+  border-top: 1px solid var(--bordure);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.onglets a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  color: var(--texte-secondaire);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-top: 3px solid transparent;
+}
+
+.onglets a[aria-current="page"] {
+  color: var(--primaire);
+  border-top-color: var(--primaire);
+}
+
+@media (prefers-color-scheme: dark) {
+  .onglets a[aria-current="page"] {
+    color: #9fa8da;
+    border-top-color: #9fa8da;
+  }
+}
+
+/* Accessibilité */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
