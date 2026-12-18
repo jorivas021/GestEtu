@@ -1,5 +1,5 @@
 // Service Worker de GestÉtu — cache de la coquille applicative et mode hors ligne
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = 'gestetu-' + VERSION;
 
 const COQUILLE = [

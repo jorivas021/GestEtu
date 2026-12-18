@@ -254,11 +254,15 @@ async function lancerSynchro() {
 }
 
 function gererInstallation() {
-  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  const estInstallee =
+    window.matchMedia('(display-mode: standalone)').matches || Boolean(navigator.standalone);
+  elInstaller.hidden = true;
+  if (estInstallee) {
     document.body.classList.add('installee');
   }
 
   window.addEventListener('beforeinstallprompt', (ev) => {
+    if (document.body.classList.contains('installee')) return;
     ev.preventDefault();
     promptInstallation = ev;
     elInstaller.hidden = false;
@@ -289,14 +293,19 @@ function enregistrerServiceWorker() {
     location.reload();
   });
 
+  elMaj.hidden = true;
+
   window.addEventListener('load', async () => {
     try {
-      const reg = await navigator.serviceWorker.register('sw.js');
+      const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
 
       function proposerMaj(worker) {
         elMaj.hidden = false;
         const btn = elMaj.querySelector('button');
-        btn.onclick = () => worker.postMessage('activer');
+        btn.onclick = () => {
+          elMaj.hidden = true;
+          worker.postMessage('activer');
+        };
       }
 
       if (reg.waiting && navigator.serviceWorker.controller) {
@@ -311,6 +320,10 @@ function enregistrerServiceWorker() {
             proposerMaj(nouveau);
           }
         });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update();
       });
     } catch {
       // Service Worker indisponible (ex. contexte non sécurisé)
